@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.netlify.fluentstep_app.twa",
+      "sha256_cert_fingerprints": [
+        "F5:B3:67:77:C7:9F:CB:E4:CC:D7:13:E3:7C:A8:F5:6C:C4:01:28:8D:E0:28:D2:1A:B6:95:AC:69:D2:31:D8:08"
+      ]
+    }
+  }
+]
