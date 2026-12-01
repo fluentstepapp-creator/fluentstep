@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>FluentStep — English Learning, Games & Translator</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div>
+        <h1>FluentStep</h1>
+        <p class="subtitle">Clear English for Every Generation</p>
+      </div>
+      <div class="streak-badge" title="Daily Streak">
+        🔥 <span id="streakCount">1</span>d
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- TAB 1: LEARN -->
+      <section id="tab-learn" class="tab-panel active">
+        <div class="learn-mode-bar" role="tablist" aria-label="Learning sections">
+          <button type="button" class="mode-btn active" data-learn-mode="vocab" id="modeVocabBtn">
+            Vocabulary
+          </button>
+          <button type="button" class="mode-btn" data-learn-mode="grammar" id="modeGrammarBtn">
+            Tenses &amp; Grammar
+          </button>
+        </div>
+
+        <div id="learn-vocab" class="learn-subpanel">
+          <div class="section-header">
+            <h2>Word of the Day</h2>
+            <span class="pill" id="wordProgress">1 / 6</span>
+          </div>
+
+          <div class="card word-card">
+            <div class="word-top">
+              <div>
+                <h3 id="wordTitle">Articulate</h3>
+                <p class="phonetic" id="wordPhonetic">/ɑːˈtɪkjʊlət/ • Adjective</p>
+              </div>
+              <button class="icon-btn" id="speakWordBtn" aria-label="Listen to word">🔊</button>
+            </div>
+
+            <p class="meaning" id="wordMeaning">Able to express ideas clearly and effectively in speech or writing.</p>
+
+            <div class="example-box">
+              <div class="example-header">
+                <span>Example</span>
+                <button class="text-btn" id="speakExampleBtn">🔊 Listen</button>
+              </div>
+              <p id="wordExample">"She gave an articulate presentation during the client meeting."</p>
+            </div>
+
+            <div class="tip-box">
+              <strong>Helpful Tip:</strong> <span id="wordTip">Use this when describing clear, confident communication.</span>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button class="btn secondary" id="prevWordBtn">← Previous</button>
+            <button class="btn primary" id="nextWordBtn">Next Word →</button>
+          </div>
+        </div>
+
+        <div id="learn-grammar" class="learn-subpanel" style="display: none;">
+          <div class="section-header">
+            <h2>Tenses &amp; Grammar</h2>
+            <span class="pill" id="grammarProgress">1 / 16</span>
+          </div>
+
+          <div class="grammar-filter-bar">
+            <button type="button" class="filter-chip active" data-grammar-filter="all">All (16)</button>
+            <button type="button" class="filter-chip" data-grammar-filter="tense">All 12 Tenses</button>
+            <button type="button" class="filter-chip" data-grammar-filter="grammar">Core Grammar</button>
+          </div>
+
+          <div class="card grammar-card">
+            <div class="example-header">
+              <span class="pill" id="grammarCategoryBadge">Present Tense • Simple</span>
+              <button type="button" class="text-btn" id="speakGrammarBtn">🔊 Listen</button>
+            </div>
+
+            <h3 id="grammarTitle" class="grammar-title">Simple Present Tense</h3>
+            <p id="grammarHindiCue" class="grammar-hindi"></p>
+
+            <div class="example-box">
+              <div class="example-header">
+                <span>Formula</span>
+              </div>
+              <p id="grammarFormula"></p>
+            </div>
+
+            <p class="meaning" id="grammarRule"></p>
+
+            <div class="example-box">
+              <div class="example-header">
+                <span>Example</span>
+              </div>
+              <p id="grammarExample"></p>
+              <p id="grammarExampleHi" class="example-hi"></p>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button type="button" class="btn secondary" id="prevGrammarBtn">← Previous</button>
+            <button type="button" class="btn primary" id="nextGrammarBtn">Next Rule →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: GAMES -->
+      <section id="tab-games" class="tab-panel">
+        <div class="section-header">
+          <h2>Word Games</h2>
+          <span class="pill">Points: <span id="gamePoints">0</span></span>
+        </div>
+
+        <div class="mode-switch">
+          <button class="mode-btn active" data-game="jumble">Jumbled Words</button>
+          <button class="mode-btn" data-game="missing">Fill Missing Word</button>
+        </div>
+
+        <div id="game-jumble" class="game-box active">
+          <div class="card">
+            <div class="game-top-row">
+              <span class="question-label" id="jumbleHintLabel">Hint: Clear & well-spoken</span>
+              <button class="text-btn" id="jumbleHearBtn">🔊 Hear Word</button>
+            </div>
+            <p class="small-label">Tap letters below to spell the word:</p>
+            <div id="jumbleAnswerSlots" class="letter-slots"></div>
+            <div id="jumbleTiles" class="letter-tiles"></div>
+            <p id="jumbleFeedback" class="feedback"></p>
+          </div>
+
+          <div class="button-row">
+            <button class="btn secondary" id="clearJumbleBtn">Clear</button>
+            <button class="btn primary" id="nextJumbleBtn">Next Word →</button>
+          </div>
+        </div>
+
+        <div id="game-missing" class="game-box">
+          <div class="card">
+            <span class="question-label">Complete the Sentence</span>
+            <h3 id="missingSentence" class="question-text"></h3>
+            <div id="missingOptions" class="options-list"></div>
+            <p id="missingFeedback" class="feedback"></p>
+          </div>
+
+          <button class="btn primary full-width" id="nextMissingBtn">Next Sentence →</button>
+        </div>
+      </section>
+
+      <!-- TAB 3: TRANSLATE -->
+      <section id="tab-translate" class="tab-panel">
+        <div class="section-header">
+          <h2>Translator</h2>
+          <span class="pill">EN ↔ HI & More</span>
+        </div>
+
+        <div class="preset-row">
+          <button class="preset-btn active" id="presetEnHi">English → Hindi</button>
+          <button class="preset-btn" id="presetHiEn">Hindi → English</button>
+        </div>
+
+        <div class="card">
+          <div class="lang-bar">
+            <select id="sourceLang" class="lang-select" aria-label="Source language"></select>
+            <button class="swap-btn" id="swapLangBtn" aria-label="Swap languages" title="Swap languages">⇄</button>
+            <select id="targetLang" class="lang-select" aria-label="Target language"></select>
+          </div>
+
+          <label for="translateInput" class="small-label">Enter text to translate:</label>
+          <textarea
+            id="translateInput"
+            class="translate-textarea"
+            rows="3"
+            placeholder="Type English or Hindi text here..."
+          ></textarea>
+
+          <div class="button-row translate-actions">
+            <button class="btn secondary" id="clearTranslateBtn">Clear</button>
+            <button class="btn primary" id="runTranslateBtn">Translate</button>
+          </div>
+
+          <div class="result-box">
+            <div class="result-top">
+              <span class="small-label">Translation:</span>
+              <div class="inline-actions">
+                <button class="text-btn" id="listenTranslationBtn">🔊 Listen</button>
+                <button class="text-btn" id="copyTranslationBtn">Copy</button>
+              </div>
+            </div>
+            <p id="translateOutput" class="spoken-text">Your translation will appear here.</p>
+            <p id="translateStatus" class="status-note"></p>
+            <button class="text-btn practice-link" id="practiceTranslatedBtn">🎙️ Practice speaking this in Speak tab →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SPEAK -->
+      <section id="tab-speak" class="tab-panel">
+        <div class="section-header">
+          <h2>Speaking Practice</h2>
+          <span class="pill">Pronunciation</span>
+        </div>
+
+        <div class="card">
+          <p class="question-label">Read this sentence aloud:</p>
+          <h3 class="target-sentence" id="speakTarget">"Could you please share an update on the project?"</h3>
+
+          <div class="speak-controls">
+            <button class="btn secondary" id="listenTargetBtn">🔊 Listen</button>
+            <button class="btn primary" id="startMicBtn">🎤 Tap & Speak</button>
+          </div>
+
+          <div class="result-box">
+            <p class="small-label">What we heard:</p>
+            <p id="spokenOutput" class="spoken-text">Tap the mic and read the sentence clearly...</p>
+            <p id="speakScoreText" class="feedback"></p>
+          </div>
+        </div>
+
+        <button class="btn secondary full-width" id="nextPhraseBtn">Try Another Phrase →</button>
+      </section>
+
+      <!-- TAB 5: PROGRESS -->
+      <section id="tab-progress" class="tab-panel">
+        <div class="section-header">
+          <h2>Your Progress</h2>
+          <span class="pill">Saved on Device</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="card stat-card">
+            <span class="stat-num" id="statWords">1</span>
+            <span class="stat-label">Words Explored</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-num" id="statGames">0</span>
+            <span class="stat-label">Games Solved</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-num" id="statSpoken">0</span>
+            <span class="stat-label">Phrases Spoken</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-num" id="statStreak">1</span>
+            <span class="stat-label">Day Streak</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Honest & Offline-Friendly</h3>
+          <p class="meaning">All your learning progress stays right here in your browser/app. No hidden fees, no trick buttons.</p>
+          <button class="btn danger full-width" id="resetProgressBtn">Reset Local Progress</button>
+          <p style="margin-top: 1rem; text-align: center;">
+            <a href="privacy.html" style="color: #38bdf8;">Privacy Policy</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="tab-learn">
+        <span class="nav-icon">📘</span>
+        <span>Learn</span>
+      </button>
+      <button class="nav-item" data-tab="tab-games">
+        <span class="nav-icon">🧩</span>
+        <span>Games</span>
+      </button>
+      <button class="nav-item" data-tab="tab-translate">
+        <span class="nav-icon">🌐</span>
+        <span>Translate</span>
+      </button>
+      <button class="nav-item" data-tab="tab-speak">
+        <span class="nav-icon">🎙️</span>
+        <span>Speak</span>
+      </button>
+      <button class="nav-item" data-tab="tab-progress">
+        <span class="nav-icon">📊</span>
+        <span>Progress</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js");
+      });
+    }
+  </script>
+</body>
+</html>
